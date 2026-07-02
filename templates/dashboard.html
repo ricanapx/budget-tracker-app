@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    
+    <h2 class="mb-4">Budget Dashboard</h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Income</h5>
+                    <h3>£{{ total_income }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Outgoings</h5>
+                    <h3>£{{ total_outgoings }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Leftover</h5>
+                    <h3>£{{ leftover }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-6">
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Monthly Budget</h5>
+                    <h3>£{{ monthly_budget }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Weekly Budget</h5>
+                    <h3>£{{ weekly_budget }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h3 class="mt-4">Income</h3>
+    <a href="{{ url_for('add_income') }}" class="btn btn-primary mb-3">Add Income</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Source</th>
+                <th>Amount (£)</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in income %}
+            <tr>
+                <td>{{ entry.source }}</td>
+                <td>{{ entry.amount }}</td>
+                <td>{{ entry.date }}</td>
+                <td>
+                    <a href="{{ url_for('edit_income', id=entry._id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_income', id=entry._id) }}" method="POST" style="display:inline;">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="mt-5">Outgoings</h3>
+    <a href="{{ url_for('add_outgoing') }}" class="btn btn-primary mb-3">Add Outgoing</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Source</th>
+                <th>Amount (£)</th>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in outgoings %}
+            <tr>
+                <td>{{ entry.source }}</td>
+                <td>{{ entry.amount }}</td>
+                <td>{{ entry.date }}</td>
+                <td>{{ entry.category }}</td>
+                <td>
+                    <a href="{{ url_for('edit_outgoing', id=entry._id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_outgoings', id=entry._id) }}" method="POST" style="display:inline;">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="mt-5">Spending Analysis</h3>
+    <p>{{ spending_analysis }}</p>
+
+    <h3 class="mt-4">Recommendations</h3>
+    <p>{{ recommendations }}</p>
+
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Edit Outgoing</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Source</label>
+            <input type="text" name="source" class="form-control" value="{{ entry.source }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Amount (£)</label>
+            <input type="number" step="0.01" name="amount" class="form-control" value="{{ entry.amount }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input type="date" name="date" class="form-control" value="{{ entry.date }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-control" required>
+                <option value="Bills" {% if entry.category == 'Bills' %}selected{% endif %}>Bills</option>
+                <option value="Groceries" {% if entry.category == 'Groceries' %}selected{% endif %}>Groceries</option>
+                <option value="Debt Contributions" {% if entry.category == 'Debt Contributions' %}selected{% endif %}>Debt Contributions</option>
+                <option value="Transport" {% if entry.category == 'Transport' %}selected{% endif %}>Transport</option>
+                <option value="Childcare" {% if entry.category == 'Childcare' %}selected{% endif %}>Childcare</option>
+                <option value="Subscriptions" {% if entry.category == 'Subscriptions' %}selected{% endif %}>Subscriptions</option>
+                <option value="Eating Out" {% if entry.category == 'Eating Out' %}selected{% endif %}>Eating Out</option>
+                <option value="Shopping" {% if entry.category == 'Shopping' %}selected{% endif %}>Shopping</option>
+                <option value="Other" {% if entry.category == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary">Update Outgoing</button>
+        <a href="{{ url_for('view_outgoings') }}" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+{% endblock %}
